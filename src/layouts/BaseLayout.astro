@@ -1,0 +1,89 @@
+---
+import '../styles/global.css';
+import { site } from '../content/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  chrome?: boolean;
+}
+
+const {
+  title = `${site.name} | ${site.role}`,
+  description = site.summary,
+  chrome = true,
+} = Astro.props;
+
+// Set `site` in astro.config.mjs to emit canonical/og:url and the Person url.
+const siteUrl = Astro.site?.href;
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  ...(siteUrl && { url: siteUrl }),
+  email: `mailto:${site.email}`,
+  sameAs: [site.linkedin],
+  knowsAbout: site.skills,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'NED University of Engineering and Technology' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
+};
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {pageUrl && <link rel="canonical" href={pageUrl} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="bg-[#1d2d14] text-stone-100 antialiased">
+    <div class="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top_left,rgba(132,204,22,0.16),transparent_32rem),radial-gradient(circle_at_top_right,rgba(234,179,8,0.12),transparent_28rem)]"></div>
+    {chrome && (
+      <header class="sticky top-0 z-50 border-b border-white/10 bg-[#1a2a12]/85 backdrop-blur">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+          <a href="/" class="font-semibold tracking-tight text-white">{site.name}</a>
+          <div class="hidden items-center gap-6 text-sm text-stone-300 md:flex">
+            {site.nav.map((item) => <a class="transition hover:text-white" href={item.href}>{item.label}</a>)}
+          </div>
+          <a
+            class="rounded-full bg-lime-300 px-4 py-2 text-sm font-semibold text-stone-950 transition hover:bg-lime-200"
+            href={`mailto:${site.email}`}
+          >
+            Hire Me
+          </a>
+        </nav>
+      </header>
+    )}
+    <main class="relative z-10">
+      <slot />
+    </main>
+    {chrome && (
+      <footer class="relative z-10 border-t border-white/10 px-5 py-8 text-center text-sm text-slate-400">
+        <p>Built with Astro, Tailwind CSS, and Sanity-ready content architecture.</p>
+        <p class="mt-2">(c) {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      </footer>
+    )}
+  </body>
+</html>

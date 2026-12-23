@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { services, site } from '../../content/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+---
+
+<BaseLayout title={`${service.title} | ${site.name}`} description={service.summary}>
+  <section class="mx-auto max-w-4xl px-5 py-20 md:py-28">
+    <a class="text-sm font-semibold text-lime-200 hover:text-lime-100" href="/#services">Back to services</a>
+    <p class="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-lime-200">Service</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">{service.title}</h1>
+    <p class="mt-6 text-xl leading-9 text-slate-300">{service.summary}</p>
+    <div class="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+      <p class="leading-8 text-slate-300">{service.details}</p>
+      <a class="mt-8 inline-flex rounded-full bg-lime-300 px-6 py-3 font-semibold text-stone-950 transition hover:bg-lime-200" href={`mailto:${site.email}?subject=${service.title}`}>
+        Discuss this service
+      </a>
+    </div>
+  </section>
+</BaseLayout>

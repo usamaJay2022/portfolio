@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudies, showCaseStudies, site } from '../../content/site';
+
+export function getStaticPaths() {
+  if (!showCaseStudies) return [];
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+---
+
+<BaseLayout title={`${study.title} | ${site.name}`} description={study.problem}>
+  <section class="mx-auto max-w-5xl px-5 py-20 md:py-28">
+    <a class="text-sm font-semibold text-lime-200 hover:text-lime-100" href="/#work">Back to work</a>
+    <p class="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-lime-200">{study.type}</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">{study.title}</h1>
+    <div class="mt-12 grid gap-6 md:grid-cols-[1fr_0.45fr]">
+      <div class="space-y-6">
+        <section class="rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+          <h2 class="text-2xl font-semibold text-white">Problem</h2>
+          <p class="mt-4 leading-8 text-slate-300">{study.problem}</p>
+        </section>
+        <section class="rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+          <h2 class="text-2xl font-semibold text-white">What I did</h2>
+          <ul class="mt-6 space-y-4 text-slate-300">
+            {study.did.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-lime-400"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section class="rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+          <h2 class="text-2xl font-semibold text-white">Result</h2>
+          <ul class="mt-6 space-y-4 text-slate-300">
+            {study.result.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-full bg-lime-400"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+      <aside class="space-y-6">
+        <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-8">
+          <h2 class="text-xl font-semibold text-white">My role</h2>
+          <p class="mt-4 leading-7 text-slate-300">{study.role}</p>
+        </section>
+        <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-8">
+          <h2 class="text-xl font-semibold text-white">Stack</h2>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {study.stack.map((item) => (
+              <span class="rounded-full border border-white/10 px-3 py-1 text-sm text-slate-300">{item}</span>
+            ))}
+          </div>
+        </section>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { articles, site } from '../../content/site';
+
+export function getStaticPaths() {
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+---
+
+<BaseLayout title={`${article.title} | ${site.name}`} description={article.summary}>
+  <article class="mx-auto max-w-3xl px-5 py-20 md:py-28">
+    <a class="text-sm font-semibold text-lime-200 hover:text-lime-100" href="/#contact">Back home</a>
+    <p class="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-lime-200">Draft Topic</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight text-white md:text-6xl">{article.title}</h1>
+    <p class="mt-6 text-xl leading-9 text-slate-300">{article.summary}</p>
+    <div class="mt-10 rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+      <p class="leading-8 text-slate-300">
+        This page is prepared as an SEO topic placeholder. Once the CMS is connected, it can become a full article with sections, examples, images, meta fields, and publishing controls.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
