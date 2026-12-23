@@ -6,29 +6,43 @@ interface Props {
   title?: string;
   description?: string;
   chrome?: boolean;
+  /** Extra JSON-LD node for this page; reference the person as { '@id': personId }. */
+  schema?: Record<string, unknown>;
 }
 
 const {
   title = `${site.name} | ${site.role}`,
   description = site.summary,
   chrome = true,
+  schema,
 } = Astro.props;
 
 // Set `site` in astro.config.mjs to emit canonical/og:url and the Person url.
 const siteUrl = Astro.site?.href;
 const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
+const ogImage = Astro.site ? new URL('/og-image.png', Astro.site).href : '/og-image.png';
+const personId = `${siteUrl ?? '/'}#person`;
+
 const personSchema = {
-  '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': personId,
   name: site.name,
   jobTitle: site.role,
+  description: site.summary,
+  image: ogImage,
   ...(siteUrl && { url: siteUrl }),
+  worksFor: { '@type': 'Organization', name: 'Multiplier', url: 'https://www.usemultiplier.com' },
   email: `mailto:${site.email}`,
   sameAs: [site.linkedin],
   knowsAbout: site.skills,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'NED University of Engineering and Technology' },
   address: { '@type': 'PostalAddress', addressLocality: 'Karachi', addressCountry: 'PK' },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [personSchema, ...(schema ? [schema] : [])],
 };
 ---
 
@@ -45,10 +59,15 @@ const personSchema = {
     <meta property="og:site_name" content={site.name} />
     {pageUrl && <meta property="og:url" content={pageUrl} />}
     {pageUrl && <link rel="canonical" href={pageUrl} />}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}, ${site.role}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

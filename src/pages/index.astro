@@ -20,7 +20,15 @@ const iconSvgs = {
 };
 ---
 
-<BaseLayout chrome={false}>
+<BaseLayout
+  chrome={false}
+  schema={{
+    '@type': 'ProfilePage',
+    url: Astro.site?.href,
+    name: `${site.name} | ${site.role}`,
+    mainEntity: { '@id': `${Astro.site?.href ?? '/'}#person` },
+  }}
+>
   <div class="desktop">
     <div class="desktop-wallpaper" aria-hidden="true"></div>
 

@@ -12,7 +12,18 @@ export function getStaticPaths() {
 const { service } = Astro.props;
 ---
 
-<BaseLayout title={`${service.title} | ${site.name}`} description={service.summary}>
+<BaseLayout
+  title={`${service.title} | ${site.name}`}
+  description={service.summary}
+  schema={{
+    '@type': 'Service',
+    name: service.title,
+    description: `${service.summary} ${service.details}`,
+    url: Astro.url.href,
+    areaServed: 'Worldwide',
+    provider: { '@id': `${Astro.site?.href ?? '/'}#person` },
+  }}
+>
   <section class="mx-auto max-w-4xl px-5 py-20 md:py-28">
     <a class="text-sm font-semibold text-lime-200 hover:text-lime-100" href="/#services">Back to services</a>
     <p class="mt-10 text-sm font-semibold uppercase tracking-[0.25em] text-lime-200">Service</p>

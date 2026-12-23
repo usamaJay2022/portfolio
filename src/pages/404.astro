@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="File not found | Usama Jawed" description="This page doesn't exist." chrome={false}>
+  <div class="screen">
+    <article class="error-window" role="alertdialog" aria-labelledby="err-title">
+      <div class="titlebar">
+        <span>error.exe</span>
+        <a href="/" aria-label="Close and go home">x</a>
+      </div>
+      <div class="body">
+        <p class="code">404</p>
+        <h1 id="err-title">File not found</h1>
+        <p>The page you're looking for was moved, renamed or never existed.</p>
+        <a class="ok" href="/">Back to desktop</a>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .screen {
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 1rem;
+    background: #7ec4e4 url("/wallpaper-scenery-pixel.png") center / cover no-repeat;
+    image-rendering: pixelated;
+  }
+  .error-window {
+    width: min(420px, 100%);
+    border: 2px solid #2d3b1f;
+    border-radius: 0.45rem;
+    overflow: hidden;
+    background: #fbf7ea;
+    color: #243318;
+    box-shadow: 8px 8px 0 rgba(32, 48, 20, 0.35);
+    image-rendering: auto;
+  }
+  .titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #2d3b1f;
+    background: linear-gradient(180deg, #d7e3b8, #7ea04a 48%, #4f6e32);
+    padding: 0.48rem 0.55rem 0.48rem 0.85rem;
+    color: #fff;
+    font-family: "Pixelify Sans", sans-serif;
+    font-weight: 600;
+  }
+  .titlebar a {
+    display: grid;
+    width: 1.65rem;
+    height: 1.45rem;
+    place-items: center;
+    border: 2px solid #2d3b1f;
+    background: #f8f4e6;
+    color: #2d3b1f;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .body {
+    padding: 1.5rem;
+    text-align: center;
+  }
+  .code {
+    margin: 0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    color: #4f6e32;
+  }
+  h1 {
+    margin: 0.5rem 0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 1.5rem;
+  }
+  .body p:not(.code) {
+    color: #3d4a32;
+  }
+  .ok {
+    display: inline-flex;
+    margin-top: 0.5rem;
+    border-radius: 0.35rem;
+    padding: 0.7rem 1.2rem;
+    background: #e3c35a;
+    color: #243318;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.18), inset 2px 2px 0 rgba(255, 255, 255, 0.7);
+  }
+</style>
