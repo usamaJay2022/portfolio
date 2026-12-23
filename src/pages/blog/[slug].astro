@@ -1,8 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { articles, site } from '../../content/site';
+import { articles, showArticles, site } from '../../content/site';
 
 export function getStaticPaths() {
+  if (!showArticles) return [];
   return articles.map((article) => ({
     params: { slug: article.slug },
     props: { article },

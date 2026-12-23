@@ -298,6 +298,9 @@ export const testimonials = [
   },
 ];
 
+// Flip to true once articles are written.
+export const showArticles = false;
+
 export const articles = [
   {
     title: 'Why Astro Is a Strong Choice for Developer Portfolios',
