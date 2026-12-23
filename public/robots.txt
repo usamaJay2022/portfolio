@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://usamajawed.com/sitemap-index.xml
