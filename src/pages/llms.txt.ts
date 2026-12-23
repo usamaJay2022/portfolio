@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { experience, services, site } from '../content/site';
+import { experience, services, showServicePages, site } from '../content/site';
 
 // Plain-text summary for AI crawlers (https://llmstxt.org). Built from site.ts so it never drifts.
 const real = (line: string) => !line.startsWith('[') && !/\[[^\]]*\]/.test(line);
@@ -24,7 +24,9 @@ export const GET: APIRoute = ({ site: url }) => {
     ]),
     '',
     '## Services',
-    ...services.map((s) => `- [${s.title}](${base}/services/${s.slug}/): ${s.summary}`),
+    ...services.map((s) =>
+      showServicePages ? `- [${s.title}](${base}/services/${s.slug}/): ${s.summary}` : `- ${s.title}: ${s.summary}`,
+    ),
     '',
     '## Contact',
     `- Email: ${site.email}`,

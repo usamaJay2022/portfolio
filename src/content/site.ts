@@ -140,6 +140,9 @@ export const education = [
   },
 ];
 
+// Flip to true to publish the /services/* detail pages and link the cards to them.
+export const showServicePages = false;
+
 export const services = [
   {
     title: 'Product Design & UX',

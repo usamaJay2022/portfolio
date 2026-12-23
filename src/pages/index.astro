@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { caseStudies, education, experience, services, showCaseStudies, site, testimonials } from '../content/site';
+import { caseStudies, education, experience, services, showCaseStudies, showServicePages, site, testimonials } from '../content/site';
 
 const allIcons = [
   { id: 'about', label: 'About Me', file: 'about.txt', icon: 'user' },
@@ -9,6 +9,7 @@ const allIcons = [
   { id: 'services', label: 'Services', file: 'services.app', icon: 'gear' },
   { id: 'contact', label: 'Contact', file: 'contact.bat', icon: 'mail' },
 ];
+const ServiceCard = showServicePages ? 'a' : 'div';
 const desktopIcons = allIcons.filter((icon) => showCaseStudies || icon.id !== 'work');
 
 const iconSvgs = {
@@ -177,10 +178,10 @@ const iconSvgs = {
         <h2>From the first wireframe to the final metric.</h2>
         <div class="service-list">
           {services.map((service) => (
-            <a href={`/services/${service.slug}/`}>
+            <ServiceCard href={showServicePages ? `/services/${service.slug}/` : undefined}>
               <strong>{service.title}</strong>
               <p>{service.summary}</p>
-            </a>
+            </ServiceCard>
           ))}
         </div>
       </div>
@@ -736,7 +737,7 @@ const iconSvgs = {
 
     .stats-grid div,
     .work-list a,
-    .service-list a,
+    .service-list > *,
     .testimonial {
       border: 2px solid rgba(45, 59, 31, 0.16);
       border-radius: 0.5rem;
