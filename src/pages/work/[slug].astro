@@ -35,7 +35,7 @@ const { study } = Astro.props;
             ))}
           </ul>
         </section>
-        <section class="rounded-3xl border border-white/10 bg-white/[0.04] p-8">
+        {study.result.length > 0 && <section class="rounded-3xl border border-white/10 bg-white/[0.04] p-8">
           <h2 class="text-2xl font-semibold text-white">Result</h2>
           <ul class="mt-6 space-y-4 text-slate-300">
             {study.result.map((item) => (
@@ -45,7 +45,7 @@ const { study } = Astro.props;
               </li>
             ))}
           </ul>
-        </section>
+        </section>}
       </div>
       <aside class="space-y-6">
         <section class="rounded-3xl border border-white/10 bg-slate-900/70 p-8">

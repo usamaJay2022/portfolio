@@ -42,10 +42,10 @@ const iconSvgs = {
         </span>
       </a>
       <div class="system-pills" aria-label="Portfolio highlights">
-        <span>Design</span>
-        <span>Engineering</span>
-        <span>Growth</span>
-        <span>Performance</span>
+        <span>Build</span>
+        <span>Test</span>
+        <span>Measure</span>
+        <span>Grow</span>
       </div>
     </header>
 
@@ -72,7 +72,7 @@ const iconSvgs = {
         <h1>{site.headline}</h1>
         <p>{site.subline}</p>
         <div class="hero-ctas">
-          <a class="primary-link" href={`mailto:${site.email}?subject=Portfolio inquiry`}>Email me</a>
+          <a class="primary-link" href={`mailto:${site.email}?subject=Let's grow something`}>Let's grow something</a>
           {showCaseStudies && <button class="secondary-link" type="button" data-open="work">View case studies</button>}
         </div>
       </div>
@@ -89,7 +89,7 @@ const iconSvgs = {
       </div>
       <div class="window-body">
         <p class="window-kicker">{site.location}</p>
-        <h2>I design, build and measure digital products.</h2>
+        <h2>Part builder, part designer, full-time number checker.</h2>
         {site.about.map((paragraph) => <p>{paragraph}</p>)}
         <div class="stats-grid">
           {site.stats.map((stat) => (
@@ -99,7 +99,7 @@ const iconSvgs = {
             </div>
           ))}
         </div>
-        <h3 class="section-title">Capabilities</h3>
+        <h3 class="section-title">What&apos;s in the toolbox</h3>
         <dl class="cap-list">
           {site.capabilities.map((cap) => (
             <div>
@@ -121,7 +121,7 @@ const iconSvgs = {
       </div>
       <div class="window-body">
         <p class="window-kicker">Experience</p>
-        <h2>8+ years across product design, apps and platforms.</h2>
+        <h2>8+ years of shipping: food apps, enterprise video, golf clubs and growth.</h2>
         <ol class="exp-list">
           {experience.map((job) => (
             <li>
@@ -174,8 +174,8 @@ const iconSvgs = {
         </div>
       </div>
       <div class="window-body">
-        <p class="window-kicker">For recruiters and freelance clients</p>
-        <h2>From the first wireframe to the final metric.</h2>
+        <p class="window-kicker">Pick your power-up</p>
+        <h2>Things I can do for your growth curve.</h2>
         <div class="service-list">
           {services.map((service) => (
             <ServiceCard href={showServicePages ? `/services/${service.slug}/` : undefined}>
@@ -197,8 +197,8 @@ const iconSvgs = {
       </div>
       <div class="window-body contact-window">
         <p class="window-kicker">Ready to run?</p>
-        <h2>Let's build something people use.</h2>
-        <p>Available for senior frontend and UI/UX engineering roles, product builds, platform migrations, experimentation and performance work.</p>
+        <h2>Got a page that should be pulling its weight?</h2>
+        <p>Tell me what it should be doing and we'll work out why it isn't. I'm open to growth and frontend engineering roles, plus freelance builds, migrations, experiments and speed work.</p>
         <a class="primary-link" href={`mailto:${site.email}?subject=Portfolio project inquiry`}>{site.email}</a>
         <a class="secondary-link" href={site.linkedin}>LinkedIn Profile</a>
         <div class="testimonial">
