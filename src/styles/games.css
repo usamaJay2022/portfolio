@@ -1,0 +1,127 @@
+/* Global because the games build their own markup, which scoped page styles would miss. */
+.game-root { position: relative; color: #243318; }
+.game-root h2:focus { outline: none; }
+.game-root button { cursor: pointer; }
+.game-root button:focus-visible,
+.game-root canvas:focus-visible { outline: 3px solid #b8860b; outline-offset: 2px; }
+
+.game-card { display: grid; gap: 0.7rem; }
+.game-card p { margin: 0; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.game-button {
+  border-radius: 0.35rem;
+  background: #e3c35a;
+  padding: 0.7rem 1rem;
+  color: #243318;
+  font-weight: 700;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.18), inset 2px 2px 0 rgba(255, 255, 255, 0.7);
+}
+.game-button.is-quiet { background: #e7efc8; }
+.game-button.is-small { padding: 0.35rem 0.8rem; }
+.game-button[aria-pressed="true"] { background: #a63d2f; color: #fff; }
+
+.game-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.game-question { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; }
+.game-paused {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(251, 247, 234, 0.92);
+}
+
+.ab-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.ab-page {
+  display: grid;
+  grid-template-rows: 1fr auto auto auto auto;
+  gap: 0.45rem;
+  border: 2px solid #2d3b1f;
+  border-radius: 0.4rem;
+  background: #fffdf5;
+  padding: 0.8rem;
+}
+.game-root .ab-page p { margin: 0; }
+.ab-dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.ab-dots i { aspect-ratio: 1; background: #dfe5cd; }
+.ab-dots i.is-converted { background: #d29a1c; }
+.game-root .ab-rate { font-size: 1.9rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.game-root .ab-count { font-size: 0.85rem; }
+.ab-budget { display: grid; gap: 0.3rem; margin-top: 0.8rem; font-size: 0.85rem; font-weight: 700; }
+.game-root progress { width: 100%; height: 0.8rem; accent-color: #5d7a32; }
+
+.popup-health { display: block; margin-bottom: 0.6rem; }
+.popup-arena {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  border: 2px solid #2d3b1f;
+  border-radius: 0.4rem;
+  background: #7ec4e4 url("/wallpaper-scenery-pixel.png") center / cover;
+  touch-action: manipulation;
+}
+.game-root .popup-page { margin: 0; padding: 1rem; text-align: center; font-weight: 700; color: #243318; }
+.popup {
+  position: absolute;
+  width: 11.5rem;
+  border: 2px solid #2d3b1f;
+  background: #fbf7ea;
+  box-shadow: 4px 4px 0 rgba(32, 48, 20, 0.35);
+}
+.popup-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #4f6e32;
+  padding: 0.2rem 0.2rem 0.2rem 0.5rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.popup-title button { width: 1.9rem; height: 1.9rem; border: 2px solid #2d3b1f; background: #f8f4e6; color: #2d3b1f; font-weight: 700; }
+.game-root .popup p { margin: 0; padding: 0.5rem; font-size: 0.8rem; line-height: 1.35; }
+.popup.is-checkout { background: #f7e3a1; }
+.popup.is-checkout .popup-title { background: #7a5a08; }
+
+.bug-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  max-width: 24rem;
+  margin: 0 auto;
+  touch-action: manipulation;
+  user-select: none;
+}
+.bug-grid button {
+  display: grid;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  place-items: center;
+  background: #a9c078;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.2), inset 2px 2px 0 rgba(255, 255, 255, 0.5);
+}
+.bug-grid .is-open { background: #f1ecd8; box-shadow: none; }
+.bug-grid .is-bug { background: #e3a093; }
+.bug-grid .n1 { color: #2f5fa8; }
+.bug-grid .n2 { color: #3b6d1f; }
+.bug-grid .n3 { color: #a63d2f; }
+.bug-grid .n4, .bug-grid .n5, .bug-grid .n6, .bug-grid .n7, .bug-grid .n8 { color: #5b2a78; }
+.bug-result:not(:empty) { margin-top: 1rem; }
+
+.crawl-board { display: block; width: 100%; border: 2px solid #2d3b1f; touch-action: none; }
+.crawl-pad { display: none; justify-content: center; gap: 0.5rem; margin-top: 0.8rem; }
+.crawl-pad button { width: 3.2rem; height: 3rem; border: 2px solid #2d3b1f; border-radius: 0.35rem; background: #e7efc8; }
+@media (pointer: coarse), (max-width: 760px) { .crawl-pad { display: flex; } }
